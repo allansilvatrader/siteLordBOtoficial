@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>LORD BOT | Deriv + Cripto + Forex | Sinais Profissionais</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 0%, #05050C, #000000);
+            color: #EFEFFF;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+        }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #0f0f18; }
+        ::-webkit-scrollbar-thumb { background: #9d4dff; border-radius: 10px; }
+
+        header {
+            background: rgba(8, 8, 20, 0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(157,77,255,0.4);
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFF, #CC9EFF, #9b4dff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            color: #CBBEFF;
+            margin-top: 8px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .badge-warning {
+            background: rgba(255, 70, 70, 0.2);
+            border-left: 4px solid #ff7b7b;
+            padding: 1rem;
+            border-radius: 20px;
+            max-width: 800px;
+            margin: 1rem auto;
+            font-size: 0.85rem;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 30px 20px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #111118, #09090f);
+            border-radius: 36px;
+            padding: 28px 24px;
+            width: 340px;
+            transition: 0.2s;
+            border: 1px solid rgba(157, 77, 255, 0.45);
+        }
+
+        .card:hover { transform: translateY(-5px); border-color: #bc8aff; }
+
+        .card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #d1aeff;
+        }
+
+        .card li {
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            list-style: none;
+        }
+
+        .card ul { padding-left: 0; }
+
+        .price-block {
+            text-align: center;
+            background: linear-gradient(125deg, #0c0b18, #010105);
+            padding: 2rem;
+            border-radius: 56px;
+            max-width: 750px;
+            margin: 20px auto;
+            border: 1px solid rgba(157,77,255,0.6);
+        }
+
+        .current-price {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFE6A3, #C78EFF);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(95deg, #9d4dff, #7328dd);
+            padding: 14px 38px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            margin: 15px 0;
+            transition: 0.2s;
+            box-shadow: 0 5px 15px rgba(157,77,255,0.4);
+        }
+
+        .btn-primary:hover { transform: scale(1.02); background: linear-gradient(95deg, #b062ff, #873bf0); }
+
+        .affiliate-box {
+            background: rgba(20, 15, 45, 0.9);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 2rem;
+            margin: 30px 20px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid #b77eff;
+            text-align: center;
+        }
+
+        .btn-secondary {
+            background: #2A2342;
+            border: 1px solid #b77eff;
+            padding: 12px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: #f2eaff;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-secondary:hover { background: #9d4dff; color: white; }
+
+        .privacy-card, .terms-card {
+            background: #0a0a12;
+            border-radius: 32px;
+            padding: 2rem;
+            margin: 30px 20px;
+            border: 1px solid #3a2a5a;
+            text-align: left;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .privacy-card h4, .terms-card h4 { color: #bf95ff; margin-bottom: 12px; }
+        .disclaimer-alert {
+            background: #1f102e;
+            border-left: 5px solid #ff8866;
+            padding: 18px;
+            border-radius: 24px;
+            margin: 20px 0;
+        }
+        
+        .feature-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+        
+        .feature-item {
+            background: rgba(157,77,255,0.1);
+            padding: 15px 20px;
+            border-radius: 28px;
+            flex: 1;
+            min-width: 180px;
+            text-align: center;
+            border: 1px solid #6740aa40;
+        }
+        
+        .feature-item i {
+            font-size: 2rem;
+            color: #bc8aff;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #6f69a0;
+            border-top: 1px solid rgba(157,77,255,0.2);
+        }
+
+        @media (max-width: 680px) {
+            header h1 { font-size: 2rem; }
+            .card { width: 90%; }
+            .current-price { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>LORD BOT <span style="background: none; color:#cc9eff;">COMPLETO</span></h1>
+    <p>⚡ DERIV + CRIPTO + FOREX ⚡ SISTEMA MULTIATIVOS</p>
+</header>
+
+<div class="hero">
+    <div style="display: inline-block; background: #9d4dff30; border-radius: 100px; padding: 0.3rem 1.5rem; margin-bottom: 1rem;">
+        <i class="fas fa-exclamation-triangle"></i> COMUNICADO OFICIAL
+    </div>
+    <h2 style="font-size: 1.8rem;">📢 <strong style="color:#ffbc6e;">FERRAMENTA DE AUXÍLIO À ANÁLISE</strong> — NÃO GARANTIMOS LUCROS</h2>
+    <div class="badge-warning">
+        <i class="fas fa-chart-line"></i> <strong>Assertividade aproximada de 50% em condições normais de mercado</strong> — Os sinais são gerados com base em indicadores, mas o mercado envolve riscos. NÃO HÁ GARANTIA DE ACERTO OU LUCRO. O resultado final depende exclusivamente da análise e execução do próprio trader. <strong>LORD BOT é uma ferramenta de suporte, não uma promessa de ganhos fáceis.</strong>
+    </div>
+</div>
+
+<!-- GRID COM OS 3 PILARES: DERIV, CRIPTO, FOREX -->
+<section class="container">
+    <!-- BOT DERIV (melhorado) -->
+    <div class="card">
+        <h3><i class="fas fa-chart-line"></i> LORD BOT DERIV</h3>
+        <ul>
+            <li><i class="fas fa-check-circle"></i> Sinais em tempo real (OTC e mercado normal)</li>
+            <li><i class="fas fa-waveform"></i> Volatility 10, 25, 50, 75, 100, 500</li>
+            <li><i class="fas fa-bolt"></i> Boom 300/500/900/1000 & Crash 300/500/900/1000</li>
+            <li><i class="fas fa-chart-simple"></i> Step, Range Break, Jump, Fluctuation</li>
+            <li><i class="fas fa-user-check"></i> <strong>Operação manual sugerida</strong> — você decide entrada e saída</li>
+            <li><i class="fas fa-brain"></i> Análise preditiva auxiliar com níveis de suporte/resistência</li>
+        </ul>
+    </div>
+    
+    <!-- BOT CRIPTO (atualizado e completo) -->
+    <div class="card">
+        <h3><i class="fab fa-bitcoin"></i> LORD BOT CRIPTO</h3>
+        <ul>
+            <li><i class="fas fa-coins"></i> Bitcoin (BTC), Ethereum (ETH), Solana (SOL)</li>
+            <li><i class="fab fa-binance"></i> BNB, Cardano (ADA), Ripple (XRP), Doge (DOGE)</li>
+            <li><i class="fas fa-chart-line"></i> Alertas de rompimento + divergências</li>
+            <li><i class="fas fa-robot"></i> Indicadores: RSI, MACD, Bandas de Bollinger, Médias Móveis</li>
+            <li><i class="fas fa-door-open"></i> Sugestão de Stop Loss e Take Profit dinâmico</li>
+            <li><i class="fas fa-shield-alt"></i> Gestão de risco recomendada (max 2% por trade)</li>
+        </ul>
+    </div>
+    
+    <!-- BOT FOREX (novo + requisito) -->
+    <div class="card">
+        <h3><i class="fas fa-globe"></i> LORD BOT FOREX</h3>
+        <ul>
+            <li><i class="fas fa-dollar-sign"></i> Principais Pares: EUR/USD, GBP/USD, USD/JPY, AUD/USD</li>
+            <li><i class="fas fa-chart-pie"></i> Pares Exóticos e Cruzados: EUR/GBP, GBP/JPY, NZD/USD</li>
+            <li><i class="fas fa-tachometer-alt"></i> Indicadores de força e momentum (Estocástico, ATR)</li>
+            <li><i class="fas fa-clock"></i> Sessões de Londres, NY e Tóquio — alertas específicos</li>
+            <li><i class="fas fa-chalkboard-user"></i> Estratégia colaborativa: trader 100% responsável</li>
+            <li><i class="fas fa-chart-simple"></i> Níveis de suporte e resistência calculados automaticamente</li>
+        </ul>
+    </div>
+</section>
+
+<!-- NOVA SEÇÃO COM RECURSOS COMPLETOS DO SISTEMA -->
+<div class="privacy-card" style="max-width: 1100px; padding: 2rem; margin: 0 auto 30px auto;">
+    <h4 style="text-align: center; font-size: 1.8rem;"><i class="fas fa-cogs"></i> SISTEMA COMPLETO — INTEGRAÇÃO TOTAL</h4>
+    <div class="feature-grid">
+        <div class="feature-item"><i class="fas fa-chart-line"></i> <strong>+50 Sinais/dia</strong><br>Deriv, Cripto e Forex</div>
+        <div class="feature-item"><i class="fas fa-phone-alt"></i> <strong>Suporte VIP</strong><br>Direto no Telegram</div>
+        <div class="feature-item"><i class="fas fa-chalkboard"></i> <strong>Educação inclusa</strong><br>Webinars e gestão de risco</div>
+        <div class="feature-item"><i class="fas fa-sync-alt"></i> <strong>Alertas 24/5</strong><br>Forex & Cripto 24/7 parcial</div>
+    </div>
+    <p style="text-align: center;">🔹 <strong>LORD BOT não automatiza trades</strong> — todos os sinais são enviados para que VOCÊ opere manualmente, mantendo total controle da sua banca. 🔹</p>
+</div>
+
+<!-- PREÇO PROMOCIONAL DE LANÇAMENTO (AMPLIADO) -->
+<div class="price-block">
+    <span style="background: #a05eff30; padding: 5px 12px; border-radius: 30px;"><i class="fas fa-fire"></i> PROMOÇÃO LANÇAMENTO</span>
+    <div class="current-price">💰 R$25 / mês (acesso total) 💰</div>
+    <p><i class="fab fa-telegram"></i> <strong>Para membros do Telegram — valor promocional limitado.</strong> Plano mensal, cancele quando quiser. Acesso aos TRÊS módulos: Deriv, Cripto e Forex completos.</p>
+    <a href="https://t.me/Lordmql" class="btn-primary" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-telegram-plane"></i> ASSINAR PROMOÇÃO R$25
+    </a>
+    <p style="font-size: 0.75rem;">⚠️ Ferramenta auxiliar, resultados não garantidos. Promoção para primeiros assinantes.</p>
+</div>
+
+<!-- SEÇÃO AFILIADO + REVENDEDOR (já existente e melhorada) -->
+<div class="affiliate-box">
+    <i class="fas fa-handshake" style="font-size: 2.5rem; color: #f5bc70;"></i>
+    <h3>🤝 QUERO SER AFILIADO — REVENDER LORD BOT 🤝</h3>
+    <p style="margin: 15px 0;">Seja um parceiro oficial e ganhe comissão recorrente. Você indica traders para o sistema LORD BOT (Deriv, Cripto, Forex) e recebe por cada assinante ativo.</p>
+    <p><strong>Vantagens:</strong> material de divulgação, sala de suporte exclusiva para afiliados, comissões em dia e suporte personalizado.</p>
+    <a href="https://t.me/Lordmql" class="btn-secondary" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-telegram"></i> FALAR COM ADMIN (AFILIADOS)
+    </a>
+</div>
+
+<!-- POLÍTICA DE PRIVACIDADE E RESPONSABILIDADE (reforçada) -->
+<div class="privacy-card">
+    <h4><i class="fas fa-shield-alt"></i> POLÍTICA DE RESPONSABILIDADE E ISENÇÃO DE GARANTIAS</h4>
+    <div class="disclaimer-alert">
+        <i class="fas fa-balance-scale" style="margin-right: 8px;"></i> <strong>TERMO DE RESPONSABILIDADE DO CLIENTE:</strong><br><br>
+        O LORD BOT é uma <strong>ferramenta de auxílio à análise de mercado</strong> que gera sinais e alerta sobre possíveis oportunidades. NÃO garantimos assertividade, lucro ou qualquer resultado financeiro. A taxa de acerto varia conforme o mercado e o comportamento dos ativos, sendo aproximada de <strong>50%</strong> (média histórica observada — sem garantia futura). <br><br>
+        <strong>O Cliente assume TOTAL responsabilidade por todas as operações realizadas na sua conta de trading.</strong> O uso dos sinais é de caráter meramente informativo. <br>
+        ❗ <strong>Não nos responsabilizamos por perdas financeiras, danos diretos, indiretos ou eventuais </strong>decorrentes da utilização dos alertas, trades manuais ou automatizados baseados nas informações enviadas pelos bots. <br><br>
+        Ao assinar o serviço, o usuário declara que compreende os riscos do mercado financeiro, que está ciente de que <strong>o bot não é 100% garantido</strong> e que a decisão final de investir é pessoal e intransferível. <strong>A operação é sempre manual e realizada pelo próprio trader.</strong>
+    </div>
+    
+    <h4><i class="fas fa-lock"></i> PRIVACIDADE E DADOS (LGPD)</h4>
+    <p>Seus dados são protegidos conforme Lei Geral de Proteção de Dados (LGPD). Não compartilhamos informações pessoais com terceiros. O acesso ao Telegram é restrito a assinantes, e o conteúdo dos sinais é de uso exclusivo do cliente, proibida redistribuição não autorizada. Ao se cadastrar, aceita receber mensagens sobre os sinais e novidades. Você pode solicitar a exclusão dos seus dados a qualquer momento através do suporte.</p>
+    <p style="margin-top: 12px;"><i class="fas fa-check-circle" style="color:#6effb0;"></i> Ao contratar o serviço, você concorda integralmente com a política de isenção de responsabilidade e entende que resultados passados não representam garantias futuras.</p>
+</div>
+
+<!-- SEÇÃO SOBRE OPERAÇÃO MANUAL (REQUISITADA) -->
+<section style="max-width: 1000px; margin: 20px auto; padding: 0 20px;">
+    <div style="background: #0a0518; border-radius: 32px; padding: 1.8rem; border: 1px solid #5740a0;">
+        <h3 style="color: #e2bcff;"><i class="fas fa-chalkboard-user"></i> COMO FUNCIONAM OS 3 BOT's (MANUAL 100%)</h3>
+        <p><strong>LORD BOT DERIV + CRIPTO + FOREX</strong> enviam alertas completos contendo: ativo, direção (CALL/PUT ou COMPRA/VENDA), zonas de entrada sugeridas, stop loss e take profit recomendados (sempre educacional). <strong>Todas as operações são executadas manualmente pelo trader</strong> em sua própria corretora (IQ Option, Binance, MetaTrader, Deriv, etc). O sistema não possui acesso à sua conta, não realiza trades automáticos e não garante resultados. Cada cliente gerencia seu risco e capital individual.</p>
+        <p style="margin-top: 12px;"><i class="fas fa-exclamation-triangle"></i> <strong>Lembre-se crítico:</strong> O mercado financeiro envolve risco de perda total do capital investido. LORD BOT é uma ferramenta APOIADORA de análise, nunca uma fonte de renda garantida. Invista apenas o que pode perder.</p>
+    </div>
+</section>
+
+<!-- PROMOÇÃO TELEGRAM E ÚLTIMA SEÇÃO DE ALERTA -->
+<div class="hero">
+    <div style="background: linear-gradient(125deg, #1a0f2c, #080321); border-radius: 48px; padding: 1.5rem; margin-top: 10px;">
+        <h3><i class="fab fa-telegram"></i> 🔥 PROMOÇÃO EXCLUSIVA PARA MEMBROS DO TELEGRAM 🔥</h3>
+        <p><strong>Preço promocional de lançamento: R$25/mês</strong> com acesso imediato aos bots de <strong>Deriv, Cripto e Forex simultaneamente</strong>. Após a assinatura, você ingressa no canal VIP e já começa a testar os sinais ao vivo.</p>
+        <p><strong>⚠️ ISENÇÃO DE RESPONSABILIDADE:</strong> Antes de assinar, leia atentamente nossa política de risco. O LORD BOT não garante lucros ou qualquer percentual de acerto fixo. Você assume total responsabilidade pelas operações.</p>
+        <a href="https://t.me/Lordmql" class="btn-primary" style="background: #2a1c50; border: 1px solid #a56eff;">GARANTIR MINHA VAGA POR R$25</a>
+        <p style="font-size: 12px; margin-top: 15px;">* Oferta limitada, sujeito a alteração de preço sem aviso prévio. Acesso mensal recorrente.</p>
+    </div>
+</div>
+
+<footer>
+    <p><i class="far fa-copyright"></i> 2026 LORD BOT • Todos os direitos reservados • Versão: Deriv + Cripto + Forex</p>
+    <p>LORD BOT é uma ferramenta de análise e sinais. <strong>Operações manuais sob responsabilidade exclusiva do cliente.</strong> Não nos responsabilizamos por perdas financeiras, trades mal executados ou decisões de investimento. Assertividade estimada em torno de 50% (sem garantia de consistência). O bot é apenas um auxiliar de análise, não um consultor financeiro registrado em nenhuma comissão de valores mobiliários.</p>
+    <p style="margin-top: 10px;">🌐 Seja um revendedor oficial ou afiliado: <i class="fab fa-telegram"></i> @Lordmql — Comissões atrativas e suporte completo.</p>
+    <p style="margin-top: 10px; font-size: 0.7rem;">Ao continuar navegando ou assinar você concorda que o trading envolve riscos e que não há garantia de retorno financeiro. Nenhuma informação contida neste site constitui aconselhamento financeiro.</p>
+</footer>
+
+</body>
+</html>
